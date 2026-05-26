@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Pro - Advanced Task Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <span class="logo-icon">✓</span>
+                <span class="logo-text">TaskFlow Pro</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-view="today">
+                    <span class="icon">📅</span>
+                    <span class="label">Today</span>
+                    <span class="badge" id="todayBadge">0</span>
+                </button>
+                <button class="nav-item" data-view="upcoming">
+                    <span class="icon">🗓️</span>
+                    <span class="label">Upcoming</span>
+                    <span class="badge" id="upcomingBadge">0</span>
+                </button>
+                <button class="nav-item" data-view="all">
+                    <span class="icon">📋</span>
+                    <span class="label">All Tasks</span>
+                </button>
+                <button class="nav-item" data-view="completed">
+                    <span class="icon">✅</span>
+                    <span class="label">Completed</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-section">
+                <h4>Categories</h4>
+                <div class="category-tags">
+                    <button class="tag-filter" data-category="work">💼 Work</button>
+                    <button class="tag-filter" data-category="personal">🎯 Personal</button>
+                    <button class="tag-filter" data-category="shopping">🛒 Shopping</button>
+                    <button class="tag-filter" data-category="health">🏥 Health</button>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="progress-section">
+                    <label>Today's Goal</label>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <small id="progressText">0/0 tasks</small>
+                </div>
+                <button class="btn-theme-toggle" id="themeToggle">🌙 Dark Mode</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-info">
+                    <h1 id="viewTitle">Today's Tasks</h1>
+                    <p id="viewDate" class="header-date"></p>
+                </div>
+                <div class="header-actions">
+                    <input type="search" id="searchInput" placeholder="Search tasks..." class="search-box">
+                    <button class="btn-icon" id="statsBtn" title="Statistics">📊</button>
+                </div>
+            </header>
+
+            <!-- Stats Modal -->
+            <div id="statsModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <button class="modal-close">&times;</button>
+                    <h2>Task Statistics</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="statTotal">0</div>
+                            <div class="stat-label">Total Tasks</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statCompleted">0</div>
+                            <div class="stat-label">Completed</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statRemaining">0</div>
+                            <div class="stat-label">Remaining</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="statCompletionRate">0%</div>
+                            <div class="stat-label">Completion Rate</div>
+                        </div>
+                    </div>
+                    <div class="stats-chart">
+                        <h3>Tasks by Priority</h3>
+                        <div class="priority-chart">
+                            <div class="chart-bar">
+                                <span class="chart-label">High</span>
+                                <div class="bar high" id="chartHigh"></div>
+                            </div>
+                            <div class="chart-bar">
+                                <span class="chart-label">Medium</span>
+                                <div class="bar medium" id="chartMedium"></div>
+                            </div>
+                            <div class="chart-bar">
+                                <span class="chart-label">Low</span>
+                                <div class="bar low" id="chartLow"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Task Form -->
+            <section class="add-task-section">
+                <form id="taskForm" class="task-form">
+                    <div class="form-top">
+                        <input 
+                            type="text" 
+                            id="taskInput" 
+                            placeholder="Add a new task..." 
+                            maxlength="120"
+                            required
+                        >
+                        <button type="submit" class="btn-submit">Add Task</button>
+                    </div>
+                    <div class="form-bottom">
+                        <select id="prioritySelect" class="form-control">
+                            <option value="low">🔵 Low Priority</option>
+                            <option value="medium" selected>🟡 Medium</option>
+                            <option value="high">🔴 High</option>
+                        </select>
+                        <input type="date" id="dueDateInput" class="form-control">
+                        <select id="categorySelect" class="form-control">
+                            <option value="work">💼 Work</option>
+                            <option value="personal">🎯 Personal</option>
+                            <option value="shopping">🛒 Shopping</option>
+                            <option value="health">🏥 Health</option>
+                        </select>
+                        <select id="repeatSelect" class="form-control">
+                            <option value="none">No Repeat</option>
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                        </select>
+                    </div>
+                </form>
+            </section>
+
+            <!-- Tasks List -->
+            <section class="tasks-section">
+                <div id="tasksContainer">
+                    <div id="emptyState" class="empty-state">
+                        <div class="empty-icon">📭</div>
+                        <h3>No tasks yet</h3>
+                        <p>Add a task above to get started</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
